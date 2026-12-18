@@ -175,12 +175,17 @@ Returns the two independent versions this server speaks:
 ```json
 {
   "schema_version": 1,
-  "route_version": "v1"
+  "route_version": "v1",
+  "scanner_version": "dev+38b5825719ba"
 }
 ```
 
 `schema_version` is the `Report` shape ([api-versioning.md](api-versioning.md));
-`route_version` is the `/api/vN` namespace. The embedded UI calls this before
+`route_version` is the `/api/vN` namespace. `scanner_version` names the Assay
+build serving the endpoint: the release tag, or `dev+<commit>` for a
+development build (#764). Every scan report carries the same `scanner_version`
+outside its evidence preimage, so hashes stay stable while two verdicts can
+still be told apart by the build that produced them. The embedded UI calls this before
 rendering and refuses to render a report whose `schema_version` it does not
 know, showing a reload prompt instead.
 

@@ -18,6 +18,7 @@ import (
 	"github.com/use-assay/assay/internal/history"
 	"github.com/use-assay/assay/internal/horizon"
 	"github.com/use-assay/assay/internal/mechanics"
+	"github.com/use-assay/assay/internal/version"
 	"github.com/use-assay/assay/internal/scan"
 	"github.com/use-assay/assay/internal/stellarexpert"
 	"github.com/use-assay/assay/internal/temporal"
@@ -193,14 +194,16 @@ func (s *Server) Handler() http.Handler {
 // one. The two versions are independent: RouteVersion names the /api/vN
 // namespace, SchemaVersion names the Report JSON shape carried inside it.
 type Meta struct {
-	SchemaVersion int    `json:"schema_version"`
-	RouteVersion  string `json:"route_version"`
+	SchemaVersion  int    `json:"schema_version"`
+	RouteVersion   string `json:"route_version"`
+	ScannerVersion string `json:"scanner_version"`
 }
 
 func (s *Server) handleMeta(w http.ResponseWriter, _ *http.Request) {
 	writeJSON(w, http.StatusOK, Meta{
-		SchemaVersion: mechanics.ReportSchemaVersion,
-		RouteVersion:  "v1",
+		SchemaVersion:  mechanics.ReportSchemaVersion,
+		RouteVersion:   "v1",
+		ScannerVersion: version.Report(),
 	})
 }
 
