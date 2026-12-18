@@ -134,9 +134,9 @@ func verifyAsset(ctx context.Context, asset mechanics.Asset, maxAge int64, now t
 		// autoRPC defers the URL choice until the scan's network is known, so
 		// the default RPC follows the scan network (#750).
 		if differentialRPC == autoRPC {
-			differentialRPC = differential.DefaultURLFor(horizon.Network(report.Network))
+			differentialRPC = differential.DefaultURLFor(report.Network)
 		}
-		d := differentialResult(ctx, asset, subject, differentialRPC, horizon.Network(report.Network))
+		d := differentialResult(ctx, asset, subject, differentialRPC, report.Network)
 		res.Differential = &d
 	}
 

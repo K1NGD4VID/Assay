@@ -116,11 +116,9 @@ func TestRunScannersPicksTheNetworkEngine(t *testing.T) {
 	}
 	// A missing engine for a network that the corpus uses is an error, not
 	// a silent fallback to the other network's scanner.
-	if _, err := RunScanners(Scanners{Pubnet: nil, Testnet: mechanics.NewEngine()}, t.TempDir()); err == nil {
-		// An empty fixtures dir has no subjects; check the actual corpus with
-		// no engine at all, where every subject must fail.
-	}
 	if _, err := RunScanners(Scanners{}, testdataDir); err == nil {
 		t.Fatal("RunScanners with no scanner configured succeeded")
+	} else if !strings.Contains(err.Error(), "no scanner configured") {
+		t.Errorf("error %q does not name the missing scanner", err.Error())
 	}
 }

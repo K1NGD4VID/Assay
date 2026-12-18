@@ -18,10 +18,10 @@ import (
 	"github.com/use-assay/assay/internal/history"
 	"github.com/use-assay/assay/internal/horizon"
 	"github.com/use-assay/assay/internal/mechanics"
-	"github.com/use-assay/assay/internal/version"
 	"github.com/use-assay/assay/internal/scan"
 	"github.com/use-assay/assay/internal/stellarexpert"
 	"github.com/use-assay/assay/internal/temporal"
+	"github.com/use-assay/assay/internal/version"
 )
 
 //go:embed ui/index.html
